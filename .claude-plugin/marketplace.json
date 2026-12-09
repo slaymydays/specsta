@@ -1,0 +1,12 @@
+{
+  "name": "specsta",
+  "description": "The specsta plugin.",
+  "owner": { "name": "slaymydays" },
+  "plugins": [
+    {
+      "name": "specsta",
+      "source": "./",
+      "description": "Review and governance layer over OpenSpec."
+    }
+  ]
+}

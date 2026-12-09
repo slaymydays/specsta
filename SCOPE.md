@@ -120,6 +120,7 @@ The procedures speak only in these terms. An adapter says where each lives.
 | OpenSpec adapter | Other spec tools, GitLab |
 | GitHub only | Evals and example repositories |
 | Claude Code only | Wrappers for other agents |
+| | Reviewer as a GitHub Action |
 
 Configuration in v0.1:
 
