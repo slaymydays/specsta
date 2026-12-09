@@ -14,15 +14,18 @@ repository root.
 - **Active unit:** the one named by the caller; otherwise the only folder under
   `openspec/changes/` other than `archive/`. If there are several and none is
   named, stop and list them (`openspec list --json`). Never guess.
-- **Ready to implement:** `openspec status --change <id> --json` reports the
-  artifacts the schema requires as done, and `openspec validate <id> --strict`
-  passes. If not, stop: planning is the spec tool's job, not specsta's.
+- **Ready to implement:** in `openspec status --change <id> --json`, every
+  artifact listed in `applyRequires` has `status: "done"`, and
+  `openspec validate <id> --strict` passes. Do not use `isPlanningComplete`:
+  it is false while an optional artifact such as `design.md` is missing. If not, stop: planning is the spec tool's job, not specsta's.
 
 ## Group
 
 - **Where:** each `## ` section of `tasks.md`, in file order. Headings have the
   form `## <n>. <Title>`; tasks below them have the form `- [ ] <n>.<m> <text>`.
 - **Done:** every task checkbox in the section is ticked (`- [x]`).
+  `openspec instructions apply --change <id> --json` lists every task with
+  `done` and its line, and can be used instead of parsing the file.
 - **Next group:** the first section with an unticked box.
 - **Group slug** (for `branch: "{change}/{group}"`): `<n>-<title>` lowercased,
   non-alphanumerics replaced by `-`, e.g. `2-profile-system`.
