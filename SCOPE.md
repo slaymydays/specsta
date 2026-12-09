@@ -1,6 +1,6 @@
 # specsta — scope
 
-Status: draft for v0.1. Nothing here is binding until the owner has read it.
+Status: agreed scope for v0.1. Changes go through a pull request.
 
 ## What specsta is
 
@@ -24,7 +24,9 @@ does not have:
   the spec tool's own workflow. specsta reads them; it does not replace them.
 - **Not a spec format.** specsta defines a small vocabulary (below) and a
   per-tool adapter that maps it onto the tool's files.
-- **Not an auto-merger.** No agent merges, approves, or closes a change.
+- **Not an auto-merger.** No agent merges or approves. An agent may close a
+  unit (validate and archive it), but only on its own branch, through a pull
+  request a human merges.
 - **Not an open-ended agent loop.** One review, one fix, one verify, then a
   person.
 
@@ -32,13 +34,16 @@ does not have:
 
 These are the product. They are not configurable.
 
-1. **Nothing is written to disk before the decision gate has run.** A question
+1. **Nothing but `decisions.md` is written to disk before the decision gate
+   has run.** A question
    the specs already answer is not asked again. An open question is asked
    (attended) or answered provisionally and recorded in the change's
    `decisions.md` (unattended), choosing the option that is easiest to undo
    and fails safe.
 2. **One task group per branch.** Work that belongs to a later group is noted,
-   not done.
+   not done. Branches stack: group N+1 starts from group N's branch, and its
+   pull request targets that branch, so each pull request holds one group's
+   diff and the loop never waits for a merge.
 3. **A group that cannot ship alone is a planning bug.** If implementing it
    would leave the build broken or produce no observable behaviour, stop and
    propose a re-cut instead of implementing it.
@@ -54,6 +59,26 @@ These are the product. They are not configurable.
    findings; what it notices goes into the report for the human. Disputed and
    escalated findings go to a person, never back to the reviewer. Two agents
    agreeing with each other is not evidence.
+
+## Flow in v0.1
+
+`/specsta:implement` handles exactly one group per call and is safe to call
+again, e.g. from a loop:
+
+1. Pick the next open group of the active unit; stop if it has no acceptance
+   criteria or cannot ship alone.
+2. Run the decision gate. Attended: ask. Unattended: answer provisionally and
+   record it in `decisions.md`. Never build a provisional decision on top of
+   another one; stop instead.
+3. Implement the group on its own branch, stacked on the previous group's.
+4. When the implementer considers the group done, it opens the pull request.
+5. Run the review: reviewer → fixer → verifier → reporter.
+6. Stop. The next call takes the next group. A human merges the stack.
+
+`/specsta:review` runs step 5 alone on an existing pull request.
+
+When the last group is merged, an agent may validate and archive the unit on
+a separate branch and open a pull request for it.
 
 ## Vocabulary
 
