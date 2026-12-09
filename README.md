@@ -96,4 +96,7 @@ The invariants in `SCOPE.md` are not configurable.
   no edit tools, but they need `Bash` for `git`, `gh` and the checks, and Claude
   Code cannot restrict a plugin agent's `Bash` to certain commands. That they do
   not write through the shell rests on their instructions.
+- Branches above a merged pull request are brought up to date only by the
+  next `/specsta:implement`. If the last group's pull request is already open,
+  merge the default branch into it by hand.
 - v0.1 supports OpenSpec, GitHub and Claude Code only.
