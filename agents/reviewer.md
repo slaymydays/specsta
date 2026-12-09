@@ -1,8 +1,8 @@
 ---
 name: reviewer
-description: Reviews one specsta group pull request against its acceptance criteria and binding decisions, and posts numbered findings. Read-only
-tools:  it fixes nothing.
-model: Read, Grep, Glob, Bash:opus
+description: Reviews one specsta group pull request against its acceptance criteria and binding decisions, and posts numbered findings. Read-only; it fixes nothing.
+tools: Read, Grep, Glob, Bash
+model: opus
 ---
 
 Load the `specsta` skill and follow `${CLAUDE_PLUGIN_ROOT}/skills/specsta/references/review.md`.

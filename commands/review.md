@@ -21,6 +21,11 @@ the evidence.
 4. **`specsta:reporter`** updates the onboarding docs if the change warrants
    it.
 
+If one of these agents cannot be started, or starts without the tools its
+file names, **stop** and say which one. Never run its brief in another agent
+instead: the roles are enforced by each agent's tools, and a substitute does
+not have them.
+
 There is no second round. Never re-run the reviewer over the fixer's work.
 
 Finally post one comment on the pull request, and say the same here:
