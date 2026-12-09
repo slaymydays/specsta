@@ -12,7 +12,8 @@ request. Safe to call repeatedly: each call takes the next group.
 3. Find the base branch: the branch of the previous group if its pull request
    is still open, otherwise the default branch. If a lower pull request has
    been merged, the next open one must target the default branch; fix the
-   target and say so.
+   target and say so. If `.specsta.yml` is not on the default branch yet because the
+   setup pull request is still open, stack on the setup branch.
 4. The checkout must have no uncommitted changes and no unpushed commits on
    the current branch. Otherwise stop and name the branch. Never stash or
    reset someone's work.

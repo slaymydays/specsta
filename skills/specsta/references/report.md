@@ -36,6 +36,9 @@ in one sentence why.
   draw the directory tree.
 - **Explain the unfamiliar, not the language.** Why it is built this way and
   what that ruled out is the part a reader cannot get from the code.
+- **Describe only what exists on the branch.** Planned changes, open tasks and
+  future groups do not belong in the docs; they would be wrong if the plan
+  changes.
 - **Describe what is, not what changed.** The docs are not a changelog. Link to
   the pull request or unit only where the history explains a choice.
 - No hedging and no praise.
