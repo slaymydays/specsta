@@ -14,7 +14,14 @@ request. Safe to call repeatedly: each call takes the next group.
    been merged, the next open one must target the default branch; fix the
    target and say so. If `.specsta.yml` is not on the default branch yet because the
    setup pull request is still open, stack on the setup branch.
-4. The checkout must have no uncommitted changes and no unpushed commits on
+4. **After a lower pull request was merged**, bring every open group branch
+   above it up to date, bottom first: retarget its pull request if the host
+   has not, then merge the new base into the branch. A squash merge makes the
+   lower group's commits reappear as conflicts; resolve those by keeping what
+   the base already holds plus this branch's own additions. If a conflict is
+   anything else, or the checks fail after the merge, stop and name the files.
+   Never rebase or force-push a branch that has a pull request.
+5. The checkout must have no uncommitted changes and no unpushed commits on
    the current branch. Otherwise stop and name the branch. Never stash or
    reset someone's work.
 

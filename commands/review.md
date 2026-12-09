@@ -26,6 +26,9 @@ file names, **stop** and say which one. Never run its brief in another agent
 instead: the roles are enforced by each agent's tools, and a substitute does
 not have them.
 
+After each agent, check that its comment is on the pull request. If it is
+missing, stop and say which one: an unposted answer is not part of the record.
+
 There is no second round. Never re-run the reviewer over the fixer's work.
 
 Finally post one comment on the pull request, and say the same here:

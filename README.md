@@ -57,7 +57,10 @@ install the plugin through your claude.ai account instead.
    works through the change unattended and leaves a stack of reviewed pull
    requests.
 6. **You merge**, from the bottom of the stack up, after answering open
-   entries in `decisions.md` on the pull request.
+   entries in `decisions.md` on the pull request. After a merge, the next
+   `/specsta:implement` merges the new base into the branches above it. With
+   squash merges this resolves the repeated commits of the merged group; a
+   merge commit avoids those conflicts altogether.
 7. **Close out.** After the last merge, an agent may validate and archive the
    change (`openspec validate --strict`, `openspec archive`) on its own branch,
    through a pull request you merge.
