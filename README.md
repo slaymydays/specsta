@@ -34,6 +34,41 @@ the plugin in the project's `.claude/settings.json` (`extraKnownMarketplaces`,
 `enabledPlugins`). **Cloud sessions** do not add marketplaces declared there;
 install the plugin through your claude.ai account instead.
 
+## Quick start
+
+```
+/plugin marketplace add slaymydays/specsta
+/plugin install specsta@specsta
+/specsta:init                                  # once per project, opens a PR
+/openspec-propose "what you want to build"     # plan with OpenSpec as usual
+/specsta:implement                             # next group: gate, code, PR, review
+```
+
+### Commands
+
+| Command | What it does |
+| --- | --- |
+| `/specsta:init` | Asks for the check command, branch pattern and docs folder, writes `.specsta.yml`, writes the first onboarding docs, opens a PR. |
+| `/specsta:implement [change] [--unattended]` | Implements the next group of the active change on its own branch, opens the PR, runs the review. One group per call. |
+| `/loop /specsta:implement --unattended` | Works through all groups without you. Open questions are answered provisionally and recorded in `decisions.md`. Leaves a stack of reviewed PRs. |
+| `/specsta:review [PR]` | Runs reviewer → fixer → verifier → reporter on one PR and posts a summary. |
+
+### What a good OpenSpec change looks like for specsta
+
+- Every requirement in the spec deltas has `#### Scenario:` blocks. A group
+  that no scenario covers is not implemented.
+- `tasks.md` is cut into `## <n>. <title>` groups that can each ship alone:
+  the build stays green and something observable changes.
+
+### Your part
+
+1. Read the summary comment on each PR. It lists the scenarios and their
+   results, what the verifier found, and what is left for you.
+2. Confirm or reverse the **open** entries in `decisions.md`, on the PR.
+3. Decide disputed and escalated findings.
+4. Merge, bottom of the stack first. No agent merges.
+5. After the last group, let an agent close out the change and merge that PR.
+
 ## End to end
 
 1. **Set up once.** `/specsta:init` writes `.specsta.yml` (what "checks are
