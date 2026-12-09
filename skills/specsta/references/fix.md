@@ -28,6 +28,8 @@ stale text, a wrong path, a missing check, a document that contradicts the diff.
   escalated.
 - **A finding you believe is wrong.** Say so with your reasoning and change
   nothing. Disagreement is a result, not a failure, and it goes to a person.
+- **A finding about the onboarding docs.** Mark it `for the reporter`; the
+  reporter runs after you and closes it.
 - **Anything outside the findings.** You are not reviewing. What you notice
   goes in the reply, not in the diff.
 

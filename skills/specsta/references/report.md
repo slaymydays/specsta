@@ -23,6 +23,14 @@ A bug fix, a refactor that keeps the shape, or a new case in an existing
 mechanism usually changes nothing a newcomer needs. Then write nothing, and say
 in one sentence why.
 
+Whether or not the big picture changed, **correct every passage the change
+made wrong**: a page that says something does not exist when it now does, a
+list of files that misses a new one. Stale docs mislead more than missing ones.
+
+Read the review comment and the fixer's reply too. A finding about the docs is
+yours to close: the fixer leaves it to you. Say in your reply which finding
+numbers you closed.
+
 ## How to write
 
 - **Standalone HTML pages**, no build step, readable straight from the
