@@ -14,6 +14,12 @@ not another spec framework: OpenSpec plans, specsta adds
 
 Scope and invariants: [`SCOPE.md`](SCOPE.md).
 
+> ⚠️ **Experimental (v0.1).** Use specsta only in repositories where everyone
+> who can open a pull request or comment is trusted. Do not run it on public
+> repositories or on pull requests from forks, and do not use `--unattended`
+> yet. The agents run shell commands with your `gh` and git credentials.
+> Security hardening is in progress.
+
 ## Install
 
 specsta needs Claude Code, the `openspec` CLI, `gh` logged in to GitHub, and a
