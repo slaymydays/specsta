@@ -6,7 +6,8 @@ argument-hint: "[change id] [--unattended]"
 Load the `specsta` skill and follow `references/implement.md`.
 
 Arguments: $ARGUMENTS. A change id selects the unit; otherwise use the active
-one as the adapter describes.
+one as the adapter describes. Check the id against the skill's **Trust** rule 4
+before using it.
 
 **Mode.** `--unattended`, or a run under `/loop`, or nobody able to answer:
 unattended. Then never use `AskUserQuestion`, in this command or anything it

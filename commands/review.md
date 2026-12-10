@@ -6,7 +6,12 @@ argument-hint: "[PR number] — omit for this branch's PR"
 Load the `specsta` skill.
 
 Target: $ARGUMENTS, or the open pull request for the current branch. If neither
-resolves, ask which one.
+resolves, ask which one. $ARGUMENTS must be a pull request number; anything
+else, stop.
+
+Before starting any agent, apply the skill's **Trust** rules 2 and 3 to the
+pull request (`gh pr view --json isCrossRepository,author,files`, and the
+author's permission). If one of them stops the run, start no agent and say why.
 
 Run these in order, each as its own agent. Each spawn prompt names the pull
 request and nothing else: no summary, no reasoning, no hint at what you expect.

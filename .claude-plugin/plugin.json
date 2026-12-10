@@ -1,6 +1,6 @@
 {
   "name": "specsta",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Review and governance layer over OpenSpec: decision gate, one task group per branch, review with separated roles, a human at the end.",
   "author": { "name": "slaymydays" },
   "repository": "https://github.com/slaymydays/specsta",
